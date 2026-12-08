@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block title %}Meeting Room | V-Connect{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <div>
+        <h5>{{ meeting.title }}</h5>
+        <code>{{ meeting.room_code }}</code>
+    </div>
+
+    <span class="badge bg-success">Live</span>
+
+</div>
+
+<div class="row g-3">
+
+    <div class="col-lg-9">
+
+        <div id="videoGrid" class="video-grid">
+
+            <div class="video-tile">
+
+                <video id="localVideo"
+                       autoplay muted playsinline></video>
+
+                <span>{{ current_user }} (You)</span>
+
+            </div>
+
+        </div>
+
+        <div class="controls mt-3">
+
+            <button class="btn btn-dark" id="muteBtn">
+                🎤 Mute
+            </button>
+
+            <button class="btn btn-dark" id="cameraBtn">
+                📹 Stop video
+            </button>
+
+            <button class="btn btn-dark" id="shareBtn">
+                🖥 Share
+            </button>
+
+            <button class="btn btn-dark" id="handBtn">
+                ✋ Raise hand
+            </button>
+
+            <button class="btn btn-dark" id="reactBtn">
+                😊 React
+            </button>
+
+            <button class="btn btn-danger" id="leaveBtn">
+                Leave
+            </button>
+
+            {% if session.get('user_id') == meeting.host_id %}
+
+            <button class="btn btn-outline-danger"
+                    id="endBtn">
+                End for all
+            </button>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-3">
+
+        <div class="chat-panel">
+
+            <h5>Chat</h5>
+
+            <div id="chatMessages"
+                 class="chat-messages"></div>
+
+            <form id="chatForm" class="d-flex gap-2">
+
+                <input id="chatInput"
+                       class="form-control"
+                       placeholder="Message everyone">
+
+                <button class="btn btn-primary">
+                    Send
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="feature mt-3">
+
+            <h5>People</h5>
+
+            <div id="peopleList">
+                {{ current_user }} (You)
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script>
+window.VCONNECT_ROOM = {{ meeting.id|tojson }};
+window.VCONNECT_CODE = {{ meeting.room_code|tojson }};
+window.VCONNECT_NAME = {{ current_user|tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='room.js') }}"></script>
+
+{% endblock %}

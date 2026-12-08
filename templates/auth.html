@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}V-Connect Authentication{% endblock %}
+
+{% block content %}
+
+<div class="auth-card mx-auto">
+
+    <div class="btn-group w-100 mb-4">
+
+        <a href="{{ url_for('auth', mode='login') }}"
+           class="btn btn-outline-primary">
+            Log in
+        </a>
+
+        <a href="{{ url_for('auth', mode='register') }}"
+           class="btn btn-outline-primary">
+            Sign up
+        </a>
+
+    </div>
+
+    <h2 class="mb-4">
+        {% if mode == 'register' %}
+            Create your account
+        {% else %}
+            Welcome back
+        {% endif %}
+    </h2>
+
+    <form method="POST">
+
+        {% if mode == 'register' %}
+
+            <input type="hidden" name="action" value="register">
+
+            <label>Full name</label>
+
+            <input class="form-control mb-3"
+                   name="name" required>
+
+            <label>Username</label>
+
+            <input class="form-control mb-3"
+                   name="username" required>
+
+            <label>WhatsApp number</label>
+
+            <input class="form-control mb-3"
+                   name="phone"
+                   placeholder="+919876543210">
+
+        {% else %}
+
+            <input type="hidden" name="action" value="login">
+
+            <label>Username</label>
+
+            <input class="form-control mb-3"
+                   name="username" required>
+
+        {% endif %}
+
+        <label>Password</label>
+
+        <input type="password"
+               class="form-control mb-4"
+               name="password"
+               minlength="8"
+               required>
+
+        <button class="btn btn-primary w-100">
+            {% if mode == 'register' %}
+                Create account
+            {% else %}
+                Log in
+            {% endif %}
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

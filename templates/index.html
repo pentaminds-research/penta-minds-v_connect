@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}V-Connect | Company Meetings{% endblock %}
+
+{% block content %}
+
+<section class="hero row align-items-center g-5 py-5">
+
+    <div class="col-lg-6">
+
+        <h1>
+            Share a code.<br>
+            Start the call.
+        </h1>
+
+        <p class="lead text-muted">
+            V-Connect turns a meeting into a simple experience.
+            Schedule it, send invitations on WhatsApp, and
+            collaborate with video, chat and screen sharing.
+        </p>
+
+        <a href="{{ url_for('auth', mode='register') }}"
+           class="btn btn-primary btn-lg">
+            Create a meeting
+        </a>
+
+        <a href="{{ url_for('auth') }}"
+           class="btn btn-outline-primary btn-lg">
+            Join with a code
+        </a>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="demo-card">
+
+            <span class="badge bg-success">Live</span>
+
+            <h2>VC-AB1234</h2>
+
+            <p>Project Discussion · 60 min</p>
+
+            <div class="fake-video">
+                V-CONNECT
+            </div>
+
+        
+<a href="{{ url_for('auth') }}"
+   class="btn btn-success w-100 mt-3">
+    📱 Create WhatsApp invitation
+</a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="feature">
+            <h5>Real WebRTC Rooms</h5>
+            <p>Video and audio meetings.</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="feature">
+            <h5>WhatsApp Invitations</h5>
+            <p>Share meeting links easily.</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="feature">
+            <h5>Meeting Reminders</h5>
+            <p>Get browser notifications.</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="feature">
+            <h5>Team Chat</h5>
+            <p>Chat with meeting participants.</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
